@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>YouTube 稍后观看分析 · 哥特魔法少女版</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Noto+Serif+SC:wght@400;700&display=swap');
+    :root {
+      --bg-deep: #0a0612;
+      --bg-panel: rgba(32, 18, 43, 0.92);
+      --bg-rose: #1a0f1f;
+      --text: #e8dce8;
+      --text-light: #f0e6f4;
+      --muted: #9b8aa3;
+      --accent: #d4a5d4;
+      --accent-bright: #ff9fea;
+      --accent-gold: #ffd700;
+      --rose-dark: #8b3a62;
+      --rose-light: #c96b8a;
+      --purple-deep: #2d1b4e;
+      --purple-bright: #9b59b6;
+      --border: rgba(180, 130, 200, 0.25);
+      --shadow: 0 25px 60px rgba(90, 30, 80, 0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Noto Serif SC', 'Cinzel', serif;
+      background: 
+        radial-gradient(ellipse at top, rgba(60, 30, 80, 0.4), transparent 50%),
+        radial-gradient(ellipse at bottom left, rgba(139, 58, 98, 0.2), transparent 40%),
+        linear-gradient(180deg, #0a0612 0%, #12081a 50%, #0a0612 100%);
+      color: var(--text);
+      line-height: 1.8;
+      min-height: 100vh;
+      background-attachment: fixed;
+    }
+    /* 魔法星光背景 */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-image: 
+        radial-gradient(2px 2px at 20px 30px, #fff, transparent),
+        radial-gradient(2px 2px at 40px 70px, rgba(255,255,255,0.8), transparent),
+        radial-gradient(1px 1px at 90px 40px, #fff, transparent),
+        radial-gradient(2px 2px at 160px 120px, rgba(255,255,255,0.9), transparent),
+        radial-gradient(1px 1px at 230px 80px, #fff, transparent),
+        radial-gradient(2px 2px at 300px 150px, rgba(255,255,255,0.7), transparent),
+        radial-gradient(1px 1px at 350px 200px, #fff, transparent);
+      background-size: 400px 250px;
+      animation: star-move 120s linear infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+    @keyframes star-move {
+      from { background-position: 0 0; }
+      to { background-position: 400px 250px; }
+    }
+    .wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 30px 18px 90px;
+      position: relative;
+      z-index: 1;
+    }
+    /* 边框装饰 */
+    .hero, .card {
+      position: relative;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow), inset 0 0 40px rgba(139, 58, 98, 0.08);
+      backdrop-filter: blur(8px);
+    }
+    .hero {
+      padding: 32px;
+      border-radius: 4px;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .hero::before, .hero::after {
+      content: '✦';
+      position: absolute;
+      top: 12px;
+      font-size: 18px;
+      color: var(--accent-gold);
+      animation: twinkle 2s ease-in-out infinite;
+    }
+    .hero::before { left: 20px; }
+    .hero::after { right: 20px; animation-delay: 1s; }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.4; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+    .card {
+      padding: 22px;
+      border-radius: 4px;
+      margin-top: 18px;
+    }
+    h1 {
+      font-family: 'Cinzel', serif;
+      font-size: 2.4rem;
+      margin: 0 0 12px;
+      color: var(--text-light);
+      text-shadow: 0 0 20px rgba(212, 165, 212, 0.5);
+      letter-spacing: 2px;
+    }
+    h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.4rem;
+      margin: 0 0 16px;
+      color: var(--accent-bright);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      text-shadow: 0 0 15px rgba(255, 159, 234, 0.4);
+    }
+    h3 {
+      font-size: 1.1rem;
+      margin: 0 0 10px;
+      color: var(--accent);
+    }
+    p { margin: 0 0 14px; }
+    .sub { color: var(--muted); font-size: 1.05rem; }
+    .row { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; margin-top: 18px; }
+    .span-12 { grid-column: span 12; }
+    .span-8 { grid-column: span 8; }
+    .span-6 { grid-column: span 6; }
+    .span-4 { grid-column: span 4; }
+    .span-3 { grid-column: span 3; }
+    @media (max-width: 960px) {
+      .span-12, .span-8, .span-6, .span-4, .span-3 { grid-column: span 12; }
+      h1 { font-size: 1.9rem; }
+    }
+    .kpi {
+      text-align: center;
+      padding: 20px 12px;
+      background: linear-gradient(180deg, rgba(45, 27, 78, 0.6), rgba(26, 15, 31, 0.8));
+    }
+    .kpi .num {
+      font-family: 'Cinzel', serif;
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: var(--accent-bright);
+      text-shadow: 0 0 20px rgba(255, 159, 234, 0.6);
+    }
+    .badge {
+      display: inline-block;
+      padding: 8px 16px;
+      background: linear-gradient(135deg, var(--rose-dark), var(--purple-deep));
+      border: 1px solid var(--accent);
+      border-radius: 2px;
+      color: var(--text-light);
+      font-size: 0.95rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    /* 蔷薇边框 */
+    .rose-border {
+      position: relative;
+    }
+    .rose-border::before {
+      content: '❧';
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: var(--rose-light);
+      font-size: 20px;
+    }
+    .quote {
+      border-left: 3px solid var(--rose-light);
+      padding: 14px 18px;
+      background: rgba(139, 58, 98, 0.15);
+      border-radius: 0 8px 8px 0;
+      color: var(--text-light);
+      font-style: italic;
+    }
+    .legend-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(180, 130, 200, 0.1);
+    }
+    .legend-item:last-child { border-bottom: none; }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 10px;
+      box-shadow: 0 0 8px currentColor;
+    }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 200px 1fr 50px;
+      gap: 12px;
+      align-items: center;
+      margin: 10px 0;
+    }
+    .bar {
+      height: 14px;
+      background: rgba(45, 27, 78, 0.8);
+      border-radius: 2px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .bar > span {
+      height: 100%;
+      display: block;
+      border-radius: 2px;
+      box-shadow: 0 0 10px currentColor;
+    }
+    .svg-center { display: flex; justify-content: center; }
+    .list { margin: 0; padding-left: 20px; }
+    .list li { margin: 8px 0; }
+    .muted { color: var(--muted); }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+    }
+    .mini-card {
+      background: linear-gradient(160deg, rgba(45, 27, 78, 0.5), rgba(26, 15, 31, 0.7));
+      padding: 16px;
+      border-radius: 2px;
+      border: 1px solid var(--border);
+    }
+    .top {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      text-decoration: none;
+      color: var(--text-light);
+      background: linear-gradient(135deg, var(--rose-dark), var(--purple-deep));
+      border: 1px solid var(--accent);
+      padding: 12px 18px;
+      border-radius: 2px;
+      font-size: 0.9rem;
+      box-shadow: var(--shadow);
+      z-index: 100;
+    }
+    .top:hover {
+      background: linear-gradient(135deg, var(--rose-light), var(--purple-bright));
+    }
+    /* 魔法阵装饰 */
+    .magic-circle {
+      position: fixed;
+      width: 300px;
+      height: 300px;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      opacity: 0.03;
+      pointer-events: none;
+      z-index: 0;
+    }
+  </style>
+</head>
+<body>
+  <!-- 魔法星光背景 -->
+  <svg class="magic-circle" viewBox="0 0 200 200">
+    <circle cx="100" cy="100" r="90" fill="none" stroke="currentColor" stroke-width="0.5"/>
+    <circle cx="100" cy="100" r="70" fill="none" stroke="currentColor" stroke-width="0.5"/>
+    <circle cx="100" cy="100" r="50" fill="none" stroke="currentColor" stroke-width="0.5"/>
+    <polygon points="100,10 120,90 190,90 135,140 155,210 100,170 45,210 65,140 10,90 80,90" fill="none" stroke="currentColor" stroke-width="0.5"/>
+  </svg>
+
+  <div class="wrap" id="top">
+    <section class="hero rose-border">
+      <span class="badge">✧ nana's Magic Report ✧</span>
+      <h1>YouTube 稍后观看分析</h1>
+      <p class="sub">～ 魔法少女视角的能量占卜报告 ～</p>
+    </section>
+
+    <section class="row">
+      <div class="card span-3 kpi">
+        <div class="muted">总收藏量</div>
+        <div class="num">711</div>
+        <div class="muted" style="font-size:0.9rem;">Watch later</div>
+      </div>
+      <div class="card span-3 kpi">
+        <div class="muted">游戏候选</div>
+        <div class="num">63</div>
+        <div class="muted" style="font-size:0.9rem;">含边缘命中</div>
+      </div>
+      <div class="card span-3 kpi">
+        <div class="muted">核心问题</div>
+        <div class="num">混装</div>
+        <div class="muted" style="font-size:0.9rem;">观看模式未分</div>
+      </div>
+      <div class="card span-3 kpi">
+        <div class="muted">魔法等级</div>
+        <div class="num">⚠️</div>
+        <div class="muted" style="font-size:0.9rem;">急需分仓</div>
+      </div>
+    </section>
+
+    <section class="row">
+      <div class="card span-8">
+        <h2>✦ 内容占比星环 ✦</h2>
+        <div class="svg-center">
+          <svg width="320" height="320" viewBox="0 0 320 320">
+            <defs>
+              <filter id="glow">
+                <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+            <circle cx="160" cy="160" r="115" fill="none" stroke="#2d1b4e" stroke-width="32" />
+            <circle cx="160" cy="160" r="115" fill="none" stroke="#d4a5d4" stroke-width="32" stroke-dasharray="172.7 519.2" stroke-dashoffset="0" transform="rotate(-90 160 160)" filter="url(#glow)"/>
+            <circle cx="160" cy="160" r="115" fill="none" stroke="#c96b8a" stroke-width="32" stroke-dasharray="120.9 571.0" stroke-dashoffset="-172.7" transform="rotate(-90 160 160)" filter="url(#glow)"/>
+            <circle cx="160" cy="160" r="115" fill="none" stroke="#9b59b6" stroke-width="32" stroke-dasharray="103.6 588.3" stroke-dashoffset="-293.6" transform="rotate(-90 160 160)" filter="url(#glow)"/>
+            <circle cx="160" cy="160" r="115" fill="none" stroke="#ffd700" stroke-width="32" stroke-dasharray="86.3 595.6" stroke-dashoffset="-397.2" transform="rotate(-90 160 160)" filter="url(#glow)"/>
+            <circle cx="160" cy="160" r="115" fill="none" stroke="#ff9fea" stroke-width="32" stroke-dasharray="60.4 621.5" stroke-dashoffset="-483.5" transform="rotate(-90 160 160)" filter="url(#glow)"/>
+            <circle cx="160" cy="160" r="115" fill="none" stroke="#8b3a62" stroke-width="32" stroke-dasharray="51.8 630.1" stroke-dashoffset="-543.9" transform="rotate(-90 160 160)" filter="url(#glow)"/>
+            <text x="160" y="155" text-anchor="middle" font-size="36" font-weight="700" fill="#f0e6f4" font-family="Cinzel">711</text>
+            <text x="160" y="180" text-anchor="middle" font-size="14" fill="#9b8aa3">Watch later</text>
+          </svg>
+        </div>
+      </div>
+      <div class="card span-4">
+        <h2>✦ 星灵图鉴 ✦</h2>
+        <div class="legend-item"><span><span class="dot" style="background:#d4a5d4"></span>社会/政治/文化</span><strong>25%</strong></div>
+        <div class="legend-item"><span><span class="dot" style="background:#c96b8a"></span>哲学/心理/认知</span><strong>17.5%</strong></div>
+        <div class="legend-item"><span><span class="dot" style="background:#9b59b6"></span>游戏/游戏文化</span><strong>15%</strong></div>
+        <div class="legend-item"><span><span class="dot" style="background:#ffd700"></span>科普/数学/天文</span><strong>12.5%</strong></div>
+        <div class="legend-item"><span><span class="dot" style="background:#ff9fea"></span>AI/编程/技术</span><strong>8.75%</strong></div>
+        <div class="legend-item"><span><span class="dot" style="background:#8b3a62"></span>身份/trans/queer</span><strong>7.5%</strong></div>
+        <p class="muted" style="margin-top:16px;font-size:0.9rem;">～ 已读取的星灵之力画像 ～</p>
+      </div>
+    </section>
+
+    <section class="row">
+      <div class="card span-12">
+        <h2>✦ 命运之判断 ✦</h2>
+        <div class="quote">
+          这不是一个"太乱"的列表，而是一个「多条高能兴趣线索叠在同一个容器里」的魔法阵。
+        </div>
+        <p style="margin-top:16px;">问题的核心不在于内容差，而在于：</p>
+        <ul class="list">
+          <li><strong>认真看的长视频</strong>（高密度星能量）</li>
+          <li><strong>只是先存着的内容</strong>（待激活状态）</li>
+          <li><strong>适合睡前背景挂着的内容</strong>（低耗能伴随）</li>
+        </ul>
+        <p>这三种完全不同的「观看频率」全部混在一个 711 条的大池子里。</p>
+      </div>
+    </section>
+
+    <section class="row">
+      <div class="card span-6">
+        <h2>✦ 三分魔法阵 ✦</h2>
+        <div class="grid-3">
+          <div class="mini-card">
+            <h3>🔮 必看</h3>
+            <p class="muted">高信息密度、和你长期兴趣强相关、删了会可惜的星辉内容。</p>
+          </div>
+          <div class="mini-card">
+            <h3>🌙 可删</h3>
+            <p class="muted">当时顺手存了、重复主题太多、可替代性强、不值得占坑的暗影。</p>
+          </div>
+          <div class="mini-card">
+            <h3>⭐ 背景听</h3>
+            <p class="muted">口播稳定、视觉依赖低、可以边躺边挂着的月华能量。</p>
+          </div>
+        </div>
+      </div>
+      <div class="card span-6">
+        <h2>✦ 游戏星灵分布 ✦</h2>
+        <div class="bar-row"><div>任天堂 / Mario / Switch</div><div class="bar"><span style="width:38%;background:#d4a5d4"></span></div><div>38%</div></div>
+        <div class="bar-row"><div>掌机 / 模拟器 / Retro</div><div class="bar"><span style="width:28%;background:#c96b8a"></span></div><div>28%</div></div>
+        <div class="bar-row"><div>游戏文化 / 行业评论</div><div class="bar"><span style="width:20%;background:#9b59b6"></span></div><div>20%</div></div>
+        <div class="bar-row"><div>具体游戏 / 单条聚焦</div><div class="bar"><span style="width:14%;background:#ffd700"></span></div><div>14%</div></div>
+      </div>
+    </section>
+
+    <section class="row">
+      <div class="card span-12">
+        <h2>✦ 行动咒语 ✦</h2>
+        <div class="grid-4">
+          <div class="mini-card">
+            <h3>今晚</h3>
+            <p>建一个「睡前背景」小池，只放 10–20 条能挂着听的内容。</p>
+          </div>
+          <div class="mini-card">
+            <h3>这周</h3>
+            <p>从总列表里拎出「本周必看 15 条」，让高价值星辉真正被点亮。</p>
+          </div>
+          <div class="mini-card">
+            <h3>接下来</h3>
+            <p>把游戏类内容独立出来，分成任天堂、掌机/模拟器、游戏评论、具体作品四个桶。</p>
+          </div>
+          <div class="mini-card">
+            <h3>长期</h3>
+            <p>每天删除 10 条「当时顺手存了但不再想看」的暗影，持续减压。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="row">
+      <div class="card span-12 rose-border">
+        <h2>✦ 最终预言 ✦</h2>
+        <div class="quote">
+          你不是收藏太多，而是把太多不同「观看目的」的能量塞进了同一个魔法阵。
+        </div>
+        <p style="margin-top:16px;">从这个报告看，最适合你的不是粗暴大清仓，而是：<strong>按观看模式分仓，按兴趣主轴归类</strong>。</p>
+        <p>一旦你把游戏内容、背景听内容和真正必看的深度内容拆开，这个 711 条的列表就会从「负担」变成「魔法工具」。</p>
+        <p style="text-align:center;margin-top:20px;color:var(--accent-bright);font-size:1.1rem;">～ 愿星灵之力与你同在 ～ 🦋✨</p>
+      </div>
+    </section>
+  </div>
+  <a class="top" href="#top">⬆ 回顶部</a>
+</body>
+</html>
