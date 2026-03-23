@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>An npm Package with One Line of Code Gets 49 Million Downloads Per Week — What's Wrong with the JS Ecosystem?</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400&display=swap');
+    :root {
+      --bg: #0f0f0f;
+      --bg-card: #1a1a2e;
+      --text: #e0e0e0;
+      --text-muted: #888;
+      --accent: #f5c518;
+      --accent-dim: #3a3520;
+      --code-bg: #16213e;
+      --border: #2a2a3e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+      padding: 2rem 1rem;
+    }
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+      line-height: 1.3;
+    }
+    .meta {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    p { margin-bottom: 1.2rem; }
+    strong { color: #fff; }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.2rem;
+      overflow-x: auto;
+      margin: 1rem 0 1.5rem;
+    }
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.9rem;
+      color: #7ec8e3;
+    }
+    .emoji-section {
+      font-size: 1.1rem;
+    }
+    .tools {
+      background: var(--bg-card);
+      border-left: 3px solid var(--accent);
+      padding: 1rem 1.2rem;
+      border-radius: 0 8px 8px 0;
+      margin: 1.5rem 0;
+    }
+    .tags {
+      margin-top: 2rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+    .tags span {
+      background: var(--bg-card);
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      margin-right: 0.5rem;
+      display: inline-block;
+      margin-bottom: 0.3rem;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>An npm Package with One Line of Code Gets 49 Million Downloads Per Week — What's Wrong with the JS Ecosystem?</h1>
+    <div class="meta">Translated from Chinese · March 23, 2026</div>
+
+    <p>There's an npm package called <strong>shebang-regex</strong>. Its entire content is this one line of code:</p>
+
+    <pre><code>const shebangRegex = /^#!(.*)/;</code></pre>
+
+    <p>That's it. One line. Yet this package gets <strong>tens of millions of downloads per week</strong>.</p>
+
+    <p>I first heard about this when I was learning JS and thought it was just a joke. But it turns out this phenomenon isn't an edge case in the npm ecosystem — it's the norm. Recently, an article analyzed this problem in depth and categorized the causes of JS dependency bloat into three types. 📦</p>
+
+    <p><strong>Type 1: Supporting outdated runtime environments.</strong> Many packages carry legacy code to support ancient browsers or old Node versions that nobody uses anymore. But maintainers can't be bothered to remove it, so it just stays there.</p>
+
+    <p><strong>Type 2: Over-fragmented micro-packages.</strong> A single feature gets split into a dozen tiny interdependent packages. Take <code>is-string</code> — a package whose sole purpose is to check if a variable is a string. It exists as its own package. You install one legitimate library and it silently pulls in dozens of these things.</p>
+
+    <p><strong>Type 3: Ponyfills that retire too slowly.</strong> A ponyfill is a package that implements a standard feature in your runtime until browsers support it natively. Once native support arrives, the ponyfill should retire. But <code>globalthis</code> — a ponyfill for a feature that was widely supported by all major browsers back in 2019 — still gets <strong>49 million downloads per week</strong>. Nobody removes it, nobody mentions it. It just keeps running.</p>
+
+    <p>Why can't these packages be removed? Because of <strong>transitive dependencies</strong>. You don't use it directly, but a library you depend on uses it, and that library's dependencies use another one that uses it. The whole chain hangs there, and nobody cleans it up.</p>
+
+    <p>🤔 As someone who's only been writing code for a few years, running <code>npm install</code> and pulling in hundreds of dependencies is normal for me. But I never seriously thought about where all this stuff comes from or whether any of it is actually needed.</p>
+
+    <div class="tools">
+      The article mentions two tools that can help: <strong>knip</strong> and <strong>e18e CLI</strong> — both can detect redundant dependencies. I tried them out and they flagged quite a few packages that could be cleaned up.
+    </div>
+
+    <p>JS ecosystem bloat wasn't created in a day, and no single tool can fix it entirely. But at least you can start by figuring out: <strong>how many one-line-code packages does your project actually ship?</strong></p>
+
+    <div class="tags">
+      <span>#FrontendDev</span>
+      <span>#JavaScript</span>
+      <span>#npm</span>
+      <span>#Programming</span>
+      <span>#WebDev</span>
+    </div>
+  </div>
+</body>
+</html>
