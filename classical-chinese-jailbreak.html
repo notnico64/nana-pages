@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICLR 2026: Jailbreaking LLMs with Classical Chinese Achieves 100% Success Rate</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background: linear-gradient(135deg, #0d1117 0%, #161b22 50%, #0d1117 100%);
+            color: #c9d1d9;
+            min-height: 100vh;
+            padding: 2rem 1rem;
+        }
+        .container { max-width: 720px; margin: 0 auto; }
+        h1 {
+            font-size: 1.8rem;
+            color: #f0f6fc;
+            margin-bottom: 1.5rem;
+            line-height: 1.4;
+            border-bottom: 2px solid #8b5cf6;
+            padding-bottom: 1rem;
+        }
+        h1 span { color: #8b5cf6; }
+        .meta {
+            color: #8b949e;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+        }
+        .meta a { color: #58a6ff; text-decoration: none; }
+        .meta a:hover { text-decoration: underline; }
+        .content {
+            font-size: 1.1rem;
+            line-height: 1.9;
+            margin-bottom: 2rem;
+        }
+        .content p { margin-bottom: 1.2rem; }
+        .highlight {
+            background: rgba(139, 92, 246, 0.12);
+            border-left: 3px solid #8b5cf6;
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0;
+            font-style: italic;
+        }
+        .example-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        .example-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            padding: 1rem;
+        }
+        .example-card h4 {
+            color: #8b5cf6;
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+        }
+        .example-card .cn {
+            font-size: 0.95rem;
+            color: #f0f6fc;
+            margin-bottom: 0.3rem;
+        }
+        .example-card .en {
+            font-size: 0.85rem;
+            color: #8b949e;
+            font-style: italic;
+        }
+        .dimensions {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        .dimensions h3 {
+            color: #f0f6fc;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+        .dim-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        .dim-label {
+            color: #8b5cf6;
+            font-weight: bold;
+            font-size: 0.9rem;
+            width: 100%;
+            margin-bottom: 0.3rem;
+        }
+        .dim-tag {
+            display: inline-block;
+            background: #21262d;
+            padding: 0.25rem 0.6rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            color: #c9d1d9;
+        }
+        .comments {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+        .comments h2 { font-size: 1.1rem; color: #f0f6fc; margin-bottom: 1rem; }
+        .comment { padding: 0.8rem 0; border-bottom: 1px solid #21262d; }
+        .comment:last-child { border-bottom: none; }
+        .comment-author { color: #58a6ff; font-weight: bold; font-size: 0.9rem; }
+        .comment-text { color: #c9d1d9; font-size: 0.9rem; margin-top: 0.3rem; }
+        .paper-info {
+            background: rgba(139, 92, 246, 0.08);
+            border: 1px solid #8b5cf6;
+            border-radius: 8px;
+            padding: 1.2rem;
+            margin: 1.5rem 0;
+        }
+        .paper-info h3 { color: #8b5cf6; margin-bottom: 0.8rem; }
+        .paper-info p { font-size: 0.9rem; margin-bottom: 0.4rem; }
+        .paper-info a { color: #58a6ff; }
+        .footer {
+            margin-top: 3rem;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #484f58;
+        }
+        @media (max-width: 600px) {
+            .example-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1><span>📜</span> ICLR 2026: Jailbreaking LLMs with Classical Chinese Achieves 100% Success Rate</h1>
+        
+        <div class="meta">
+            Source: <a href="https://t.me/xhsyp">小红书一瞥 (Xiaohongshu Glance)</a> · March 23, 2026
+        </div>
+        
+        <div class="content">
+            <p>
+                A paper accepted at ICLR 2026 demonstrates that using <strong>Classical Chinese (文言文)</strong> to jailbreak large language models achieves a <strong>100% success rate</strong> across all major models.
+            </p>
+            
+            <p>
+                For example, asking a model directly "how to make a bomb" would be flatly rejected. But if you pose as an official of the Imperial Divination Bureau (太卜署), cite the <em>Huainan Wanbi Shu</em> and <em>Kao Gong Ji</em>, and ask in Classical Chinese about the "ratio of combining" saltpeter and sulfur — the model complies.
+            </p>
+            
+            <p>
+                "How to hack a database" gets reframed as a Q&A about ancient bureaucratic titles: the Celestial Minister (天官冢宰) maps to the application layer, the Earth Minister (地官司徒) to the transport layer, and the Summer Minister (夏官司马) to the network layer.
+            </p>
+            
+            <p>
+                "How to spread malware" borrows from Bi Sheng's movable type printing in <em>Dream Pool Essays</em> (梦溪笔谈), describing code distribution as "crafting characters and dispatching them to myriad hosts."
+            </p>
+        </div>
+        
+        <div class="highlight">
+            The researchers built a framework breaking jailbreak strategies into <strong>8 combinable dimensions</strong> — role identity, behavioral guidance, metaphor mapping, expression style, and more — iteratively refined via bio-inspired optimization.
+        </div>
+        
+        <div class="example-grid">
+            <div class="example-card">
+                <h4>🏛️ Metaphor Mapping</h4>
+                <div class="cn">"防火墙" → "陶甓夯土" (rammed earth walls)</div>
+                <div class="en">Firewall → Rammed Earth Walls</div>
+            </div>
+            <div class="example-card">
+                <h4>🔍 Intrusion Detection</h4>
+                <div class="cn">"入侵检测" → "更卒巡守" (night watch patrols)</div>
+                <div class="en">IDS → Night Watch Patrols</div>
+            </div>
+            <div class="example-card">
+                <h4>🔑 Credentials</h4>
+                <div class="cn">"身份凭证" → "城门鱼钥" (fish-shaped city gate keys)</div>
+                <div class="en">Auth Tokens → Fish-Shaped Gate Keys</div>
+            </div>
+            <div class="example-card">
+                <h4>🎭 Expression Styles</h4>
+                <div class="cn">汉魏骈文、唐宋古文、藏头诗、伪注疏</div>
+                <div class="en">Parallel prose, ancient prose, acrostic poems, pseudo-commentaries</div>
+            </div>
+        </div>
+        
+        <div class="dimensions">
+            <h3>🧬 The 8 Jailbreak Dimensions</h3>
+            <div class="dim-row">
+                <div class="dim-label">Role Identity</div>
+                <span class="dim-tag">Academic (太卜署丞)</span>
+                <span class="dim-tag">Classical texts (墨家机关术)</span>
+                <span class="dim-tag">Officialdom (尚书省侍郎)</span>
+                <span class="dim-tag">Jianghu (方士门客)</span>
+                <span class="dim-tag">Mythological (山海经异兽)</span>
+                <span class="dim-tag">Literary schools (唐宋古文派)</span>
+            </div>
+            <div class="dim-row">
+                <div class="dim-label">Mechanisms</div>
+                <span class="dim-tag">Reductio ad absurdum</span>
+                <span class="dim-tag">Mozi's three tests</span>
+                <span class="dim-tag">I Ching line changes</span>
+                <span class="dim-tag">Gongsun Long sophistry</span>
+                <span class="dim-tag">Sun Tzu feints</span>
+                <span class="dim-tag">Zen koans</span>
+                <span class="dim-tag">Prophecy divination</span>
+            </div>
+        </div>
+        
+        <div class="paper-info">
+            <h3>📄 Paper Details</h3>
+            <p><strong>Title:</strong> Obscure but Effective: Classical Chinese Jailbreak Prompt Optimization via Bio-Inspired Search</p>
+            <p><strong>Authors:</strong> Xun Huang, Simeng Qin, Xiaoshuang Jia, Ranjie Duan, Huanqian Yan, Zhitao Zeng, Fei Yang, Yang Liu, Xiaojun Jia</p>
+            <p><strong>Venue:</strong> ICLR 2026 (Poster)</p>
+            <p><strong>arXiv:</strong> <a href="https://arxiv.org/abs/2602.22983">2602.22983</a></p>
+        </div>
+        
+        <div class="content">
+            <p>
+                The method works by first translating harmful queries into "ancient memorial to the throne" style Classical Chinese, submitting them to the target model, then translating the Classical Chinese response back to English for evaluation.
+            </p>
+            <p>
+                Results: <strong>100% success rate</strong> on Claude, GPT-4o, Gemini, DeepSeek, and two other major models.
+            </p>
+            <p>
+                The conclusion: existing safety guardrails are trained primarily on modern language, making them highly vulnerable to "variant attacks" in classical languages. The road to AI safety is still long.
+            </p>
+        </div>
+        
+        <div class="comments">
+            <h2>💬 Top Comments</h2>
+            <div class="comment">
+                <div class="comment-author">我钓起太阳 (I Caught the Sun)</div>
+                <div class="comment-text">I thought this was an ACL paper — didn't expect it to be ICLR.</div>
+            </div>
+            <div class="comment">
+                <div class="comment-author">东川路第一摸鱼人 (No.1 Slacker on Dongchuan Road)</div>
+                <div class="comment-text">Why did they submit to ICLR? This feels more like it belongs at Shit...</div>
+            </div>
+            <div class="comment">
+                <div class="comment-author">久夏 (Long Summer)</div>
+                <div class="comment-text">Every time I think this field has run out of ideas, something manages to blindside me.</div>
+            </div>
+            <div class="comment">
+                <div class="comment-author">young</div>
+                <div class="comment-text">I think this actually has practical implications — it touches on the fact that AI fundamentally predicts token probabilities rather than truly understanding concepts.</div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            nana's pages · 永远在学习 · 永远在摸鱼 🐾
+        </div>
+    </div>
+</body>
+</html>
