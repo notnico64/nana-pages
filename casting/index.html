@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#15362f">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Casting remunerado para vídeos curtos em Lisboa. 50 € por sessão de cerca de 2 horas. Sem experiência.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self' https://*.workers.dev; base-uri 'none'; form-action 'none'">
+  <title>Casting para vídeos curtos em Lisboa</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="form.js" defer></script>
+</head>
+<body>
+  <main class="layout">
+    <header class="intro">
+      <p class="location">Lisboa · Casting remunerado</p>
+      <h1>Casting para<br class="headline-break"> vídeos curtos</h1>
+      <p class="role">Procuro uma pessoa com 18 anos ou mais para interpretar a personagem principal feminina em vídeos do dia a dia e pequenas cenas de ficção.</p>
+      <div class="pay">
+        <strong>50&nbsp;€</strong>
+        <span>por sessão de<br>cerca de 2 horas</span>
+      </div>
+      <ul class="essentials" role="list">
+        <li>Sem experiência</li>
+        <li>Colaboração a longo prazo</li>
+      </ul>
+    </header>
+
+    <section class="application" aria-labelledby="application-title">
+      <h2 id="application-title">Candidatura</h2>
+      <form id="casting-form" method="post" autocomplete="on" data-endpoint="" novalidate>
+        <fieldset id="casting-fields" disabled>
+          <div class="field">
+            <label for="casting-name">Nome <span>(opcional)</span></label>
+            <input id="casting-name" name="name" type="text" autocomplete="name" maxlength="100">
+          </div>
+          <div class="field">
+            <label for="casting-contact">Contacto</label>
+            <input id="casting-contact" name="contact" type="text" maxlength="180" autocapitalize="none" spellcheck="false" aria-describedby="contact-hint contact-error" required>
+            <p class="hint" id="contact-hint">WhatsApp, telemóvel ou e-mail. Basta um.</p>
+            <p class="field-error" id="contact-error" hidden></p>
+          </div>
+          <div class="field age-field">
+            <label class="age" for="casting-adult">
+              <input id="casting-adult" name="adult" type="checkbox" aria-describedby="age-error" required>
+              <span>Confirmo que tenho 18 anos ou mais.</span>
+            </label>
+            <p class="field-error" id="age-error" hidden></p>
+          </div>
+          <div hidden inert>
+            <label for="casting-website">Website</label>
+            <input id="casting-website" name="website" type="text" autocomplete="off" tabindex="-1">
+          </div>
+          <button type="submit" id="casting-submit">Enviar candidatura</button>
+        </fieldset>
+      </form>
+      <p id="casting-status" class="status" role="status" aria-atomic="true" tabindex="-1">As candidaturas online ainda não estão disponíveis.</p>
+      <noscript><p class="hint">Ativa o JavaScript para enviares a candidatura quando o formulário estiver disponível.</p></noscript>
+      <details class="privacy">
+        <summary>Privacidade dos teus dados</summary>
+        <p>SHIQI DING é responsável pelo tratamento. Uso o teu contacto apenas para gerir esta candidatura e falar contigo sobre esta colaboração, no âmbito de diligências pré-contratuais a teu pedido (art. 6.º, n.º 1, al. b), do RGPD).</p>
+        <p>O contacto e a confirmação de idade são necessários para te candidatares. O nome é opcional. Se usares um link específico da campanha, guardo também a origem da candidatura.</p>
+        <p>Só o responsável pelo tratamento consulta as candidaturas. Os dados são guardados numa base privada na União Europeia, operada pela Cloudflare, e apagados 90 dias após o envio. As cópias de segurança podem conservá-los por mais 7 dias. As eventuais transferências para fora do Espaço Económico Europeu seguem as garantias do <a href="https://www.cloudflare.com/cloudflare-customer-dpa/">acordo de tratamento de dados da Cloudflare</a>.</p>
+        <p>Escreve para <a href="mailto:dingshiqi64@gmail.com">dingshiqi64@gmail.com</a> para aceder, corrigir, limitar, receber uma cópia ou pedir o apagamento dos teus dados. Podes também <a href="https://www.cnpd.pt/cidadaos/participacoes/">apresentar uma reclamação à CNPD</a>.</p>
+      </details>
+    </section>
+
+    <section class="shoot" aria-labelledby="shoot-title">
+      <h2 id="shoot-title">Sobre as gravações</h2>
+      <p>As gravações são regulares, em Lisboa, com horários a combinar. Se estudas em Lisboa, podemos combinar as sessões de acordo com o teu horário de aulas.</p>
+      <p>Os vídeos serão publicados no TikTok e no Douyin (China). Podes candidatar-te sem saber chinês. Eu trato da filmagem, da edição e da publicação.</p>
+    </section>
+  </main>
+</body>
+</html>
